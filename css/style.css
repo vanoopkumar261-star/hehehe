@@ -1,0 +1,499 @@
+/* =============================================
+   TROLL-É-MON — Premium Brutalism Stylesheet
+   ============================================= */
+
+/* ---- Base Reset & Globals ---- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    overflow: hidden;
+}
+
+/* ---- Scanlines Overlay ---- */
+.scanlines {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+    animation: scanlineScroll 8s linear infinite;
+}
+
+@keyframes scanlineScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+}
+
+/* ---- Hero Section Animations ---- */
+#hero-title {
+    transition: text-shadow 0.3s ease;
+}
+
+#hero-title.glitch-text {
+    animation: textGlitch 0.15s infinite;
+}
+
+@keyframes textGlitch {
+    0% {
+        text-shadow: 2px 0 #ff003c, -2px 0 #00fff7;
+        transform: translate(0);
+    }
+    20% {
+        text-shadow: -2px 2px #ff003c, 2px -2px #00fff7;
+        transform: translate(-1px, 1px);
+    }
+    40% {
+        text-shadow: 2px -2px #ff003c, -2px 2px #00fff7;
+        transform: translate(1px, -1px);
+    }
+    60% {
+        text-shadow: -1px -1px #ff003c, 1px 1px #00fff7;
+        transform: translate(-1px, 0);
+    }
+    80% {
+        text-shadow: 1px 1px #ff003c, -1px -1px #00fff7;
+        transform: translate(1px, 1px);
+    }
+    100% {
+        text-shadow: 2px 0 #ff003c, -2px 0 #00fff7;
+        transform: translate(0);
+    }
+}
+
+/* Subtle idle twitch — the chaos is barely contained */
+@keyframes subtleTwitch {
+    0%, 98% { transform: translate(0, 0) skewX(0deg); }
+    99% { transform: translate(-1px, 0) skewX(-0.3deg); }
+    100% { transform: translate(0, 0) skewX(0deg); }
+}
+
+#hero-title.idle-twitch {
+    animation: subtleTwitch 8s ease-in-out infinite;
+}
+
+/* ---- Background Glitch Effect ---- */
+.bg-glitch-active {
+    animation: bgGlitch 0.5s ease-in-out infinite;
+}
+
+@keyframes bgGlitch {
+    0%, 100% { background-color: #050505; }
+    10% { background-color: #0a0008; }
+    30% { background-color: #000a05; }
+    50% { background-color: #05000a; }
+    70% { background-color: #0a0500; }
+    90% { background-color: #00050a; }
+}
+
+/* ---- Hero Glow Pulse on Hover ---- */
+#hero-glow.glow-active {
+    opacity: 0.5 !important;
+    background: radial-gradient(circle, #ff003c22 0%, #b400ff11 40%, transparent 70%) !important;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* ---- Character Scatter Classes ---- */
+.scatter-char {
+    display: inline-block;
+    transition: none;
+    will-change: transform, opacity;
+}
+
+/* ---- Flash Overlay ---- */
+#flash-overlay.flash-active {
+    opacity: 1 !important;
+    pointer-events: all;
+    animation: flashPulse 0.15s ease-out;
+}
+
+@keyframes flashPulse {
+    0% { opacity: 0; transform: scale(1.3); filter: invert(1) hue-rotate(180deg); }
+    50% { opacity: 1; transform: scale(1); filter: invert(0) hue-rotate(0deg); }
+    100% { opacity: 0.8; transform: scale(1.05); filter: saturate(3) contrast(2); }
+}
+
+/* ---- Chaos Background Blobs ---- */
+.chaos-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: blobFloat 20s ease-in-out infinite;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #ff003c;
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: #b400ff;
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -7s;
+}
+
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: #00fff7;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+}
+
+@keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -40px) scale(1.1); }
+    50% { transform: translate(-20px, 20px) scale(0.9); }
+    75% { transform: translate(40px, 30px) scale(1.05); }
+}
+
+/* ---- Login Card Styles ---- */
+#login-card {
+    transform: translateY(40px);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#login-card.card-visible {
+    transform: translateY(0);
+}
+
+/* Input shake animation */
+.input-shake {
+    animation: inputShake 0.4s ease-in-out;
+}
+
+@keyframes inputShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* Input crack effect */
+.input-cracked {
+    position: relative;
+}
+
+.input-cracked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(45deg, transparent 40%, rgba(255,0,60,0.1) 40%, rgba(255,0,60,0.1) 41%, transparent 41%),
+        linear-gradient(-30deg, transparent 55%, rgba(255,0,60,0.08) 55%, rgba(255,0,60,0.08) 56%, transparent 56%),
+        linear-gradient(70deg, transparent 65%, rgba(255,0,60,0.06) 65%, rgba(255,0,60,0.06) 66%, transparent 66%);
+    pointer-events: none;
+    border-radius: inherit;
+    animation: crackSpread 0.3s ease-out forwards;
+}
+
+@keyframes crackSpread {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Falling Letter ---- */
+.falling-letter {
+    position: absolute;
+    font-family: 'Inter', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(180, 0, 255, 0.5);
+}
+
+/* ---- Pile Letters (stacked at bottom) ---- */
+.pile-letter {
+    position: absolute;
+    pointer-events: none;
+    z-index: 50;
+    filter: drop-shadow(0 0 4px rgba(180, 0, 255, 0.3));
+}
+
+#letter-pile {
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* ---- CAPTCHA Grid ---- */
+.captcha-card {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.captcha-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: scale(1.03);
+}
+
+.captcha-card.selected {
+    background: rgba(180, 0, 255, 0.1);
+    border-color: rgba(180, 0, 255, 0.4);
+    box-shadow: 0 0 20px rgba(180, 0, 255, 0.1), inset 0 0 20px rgba(180, 0, 255, 0.05);
+}
+
+.captcha-card .emoji {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.captcha-card .name {
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.captcha-card.selected .name {
+    color: rgba(180, 0, 255, 0.8);
+}
+
+/* ---- Login Button Dodge ---- */
+#login-btn {
+    transition: left 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                top 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+}
+
+#login-btn.caught {
+    animation: buttonCaught 0.5s ease;
+    background: linear-gradient(to right, #22c55e, #10b981) !important;
+}
+
+@keyframes buttonCaught {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ---- Gaslight Message Typing ---- */
+.gaslight-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid transparent;
+}
+
+.gaslight-text.typing {
+    border-right-color: #ff003c;
+    animation: blink 0.5s step-end infinite;
+}
+
+@keyframes blink {
+    50% { border-right-color: transparent; }
+}
+
+/* ---- Screen Flash ---- */
+.screen-flash {
+    animation: screenFlash 0.3s ease-out;
+}
+
+@keyframes screenFlash {
+    0% { background: white; }
+    30% { background: #ff003c; }
+    60% { background: black; }
+    100% { background: black; }
+}
+
+/* ---- Final Section ---- */
+#final-section .chaos-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180, 0, 255, 0.2) 0%, transparent 70%);
+    filter: blur(60px);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ---- Floating Embers (Destroyed Planet) ---- */
+.ember {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff6a00;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(255,100,0,0.6);
+    animation: emberFloat linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+.ember-1 { left:10%; bottom:-5%; animation-duration:6s; animation-delay:0s; width:3px; height:3px; }
+.ember-2 { left:25%; bottom:-5%; animation-duration:8s; animation-delay:1s; width:5px; height:5px; }
+.ember-3 { left:40%; bottom:-5%; animation-duration:5s; animation-delay:0.5s; }
+.ember-4 { left:55%; bottom:-5%; animation-duration:7s; animation-delay:2s; width:3px; height:3px; }
+.ember-5 { left:70%; bottom:-5%; animation-duration:9s; animation-delay:0.8s; width:2px; height:2px; }
+.ember-6 { left:85%; bottom:-5%; animation-duration:6.5s; animation-delay:1.5s; }
+.ember-7 { left:15%; bottom:-5%; animation-duration:7.5s; animation-delay:3s; width:5px; height:5px; }
+.ember-8 { left:60%; bottom:-5%; animation-duration:5.5s; animation-delay:2.5s; width:3px; height:3px; }
+
+@keyframes emberFloat {
+    0%   { transform: translateY(0) translateX(0); opacity: 1; }
+    25%  { transform: translateY(-25vh) translateX(15px); opacity: 0.8; }
+    50%  { transform: translateY(-50vh) translateX(-10px); opacity: 0.6; }
+    75%  { transform: translateY(-75vh) translateX(20px); opacity: 0.3; }
+    100% { transform: translateY(-100vh) translateX(-5px); opacity: 0; }
+}
+
+/* ---- Noise filter for chaos mode ---- */
+.chaos-noise::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
+}
+
+/* ---- Responsive Tweaks ---- */
+@media (max-width: 640px) {
+    .chaos-blob {
+        width: 250px !important;
+        height: 250px !important;
+    }
+
+    #login-card {
+        margin: 1rem;
+    }
+}
+
+/* ---- Custom Scrollbar (for any overflow) ---- */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* ---- TV Static Glitch Effect ---- */
+.tv-static-effect {
+    background: repeating-radial-gradient(
+        circle at 50% 50%,
+        rgba(255,255,255,0.06) 0px,
+        transparent 1px,
+        transparent 2px
+    );
+    animation: tvStatic 0.05s steps(4) infinite;
+    mix-blend-mode: overlay;
+}
+
+@keyframes tvStatic {
+    0% { background-position: 0 0; opacity: 0.9; }
+    25% { background-position: -5px 3px; opacity: 0.7; }
+    50% { background-position: 3px -2px; opacity: 0.8; }
+    75% { background-position: -3px 5px; opacity: 0.6; }
+    100% { background-position: 2px -3px; opacity: 0.9; }
+}
+
+@keyframes glitchScanMove {
+    0% { transform: translateX(0) scaleY(1); opacity: 0.8; }
+    25% { transform: translateX(-100%) scaleY(1.5); opacity: 0.4; }
+    50% { transform: translateX(50%) scaleY(0.5); opacity: 1; }
+    75% { transform: translateX(-30%) scaleY(2); opacity: 0.3; }
+    100% { transform: translateX(0) scaleY(1); opacity: 0.8; }
+}
+
+/* ---- Flashbang Motion Blur ---- */
+.flashbang-blur {
+    backdrop-filter: blur(8px) brightness(3);
+    -webkit-backdrop-filter: blur(8px) brightness(3);
+}
+
+/* ---- Camera Shake ---- */
+@keyframes cameraShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-8px, 5px) rotate(-1deg); }
+    20% { transform: translate(6px, -8px) rotate(1deg); }
+    30% { transform: translate(-5px, 3px) rotate(-0.5deg); }
+    40% { transform: translate(8px, -3px) rotate(0.5deg); }
+    50% { transform: translate(-3px, 6px) rotate(-1deg); }
+    60% { transform: translate(5px, -5px) rotate(0.8deg); }
+    70% { transform: translate(-6px, 2px) rotate(-0.3deg); }
+    80% { transform: translate(4px, -4px) rotate(0.5deg); }
+    90% { transform: translate(-2px, 5px) rotate(-0.5deg); }
+}
+
+.camera-shake {
+    animation: cameraShake 0.4s ease-in-out;
+}
+
+.camera-shake-heavy {
+    animation: cameraShake 0.6s ease-in-out 2;
+}
+
+/* ---- Glitched Sprite Effect (for P. Diddy-mon) ---- */
+.glitched-sprite {
+    animation: spriteGlitch 0.3s steps(2) infinite;
+    filter: hue-rotate(90deg) saturate(2) contrast(1.5);
+}
+
+@keyframes spriteGlitch {
+    0% { transform: translate(0) skewX(0deg); clip-path: inset(0 0 0 0); }
+    20% { transform: translate(-3px, 2px) skewX(-2deg); clip-path: inset(20% 0 30% 0); }
+    40% { transform: translate(2px, -1px) skewX(1deg); clip-path: inset(40% 0 10% 0); }
+    60% { transform: translate(-1px, 3px) skewX(-1deg); clip-path: inset(10% 0 50% 0); }
+    80% { transform: translate(3px, -2px) skewX(2deg); clip-path: inset(30% 0 20% 0); }
+    100% { transform: translate(0) skewX(0deg); clip-path: inset(0 0 0 0); }
+}
+
+/* ---- Neon Glow Pulse ---- */
+@keyframes neonPulse {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(57,255,20,0.3)); }
+    50% { filter: drop-shadow(0 0 25px rgba(57,255,20,0.6)); }
+}
+
+.neon-glow {
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
